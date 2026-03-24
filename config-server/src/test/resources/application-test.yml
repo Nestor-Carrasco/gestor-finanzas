@@ -1,0 +1,16 @@
+server:
+  port: 0
+
+spring:
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/configurations
+  security:
+    user:
+      name: config-client
+      password: test-password
+
+encrypt:
+  key: test-encrypt-key-minimum-32-characters

@@ -1,0 +1,20 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/configurations
+  security:
+    user:
+      name: config-client
+      password: ${CONFIG_SERVER_PASSWORD:config-default-password}
+
+encrypt:
+  key: ${CONFIG_ENCRYPT_KEY:default-encrypt-key-minimum-32-chars}
